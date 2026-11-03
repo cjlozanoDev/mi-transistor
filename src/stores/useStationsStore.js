@@ -26,6 +26,7 @@ const COUNTRIES_LATINOAMERICA = [
   'PR',
   'CR',
   'BR',
+  'SV',
 ]
 // Emisoras añadidas a mano (peticiones de usuarios) que la API no devuelve en
 // su top 50 o marca como caídas. Se muestran las primeras de su país, tanto con
@@ -46,6 +47,29 @@ const FEATURED_STATIONS_LATINOAMERICA = [
     options: [{ format: 'mp3', url: 'https://frontend.radiohdvivo.com/continental/live' }],
   },
 ].map((s) => ({ ...s, id: normalizeIdPart(s.epg_id) }))
+
+// Emisoras españolas añadidas a mano (peticiones de usuarios) que tdtchannels
+// no incluye. Mismo formato que los canales de tdtchannels; se muestran al
+// final del listado de España, tanto con datos de la API como con el fallback.
+const FEATURED_STATIONS_ESPANA = [
+  {
+    name: 'Adagio Radio',
+    web: 'http://www.adagioradio.com',
+    logo: 'https://static2.mytuner.mobi/media/tvos_radios/572/adagioradio.4b97ab85.png',
+    epg_id: null,
+    options: [
+      {
+        format: 'mp3',
+        url: 'https://stream.tunerplay.com/radio/8010/adagioradio.mp3',
+        geo2: null,
+        res: null,
+        lang: null,
+      },
+    ],
+    extra_info: [],
+    comunidadAutonoma: 'C. de Madrid',
+  },
+]
 
 // Europa sin España (España ya tiene su propio listado desde tdtchannels)
 const COUNTRIES_EUROPA = ['DE', 'FR', 'IT', 'GB', 'PT', 'NL', 'BE', 'CH', 'AT', 'PL']
@@ -152,7 +176,12 @@ export const useStationsStore = defineStore('stations', {
       // `epg_id` están garantizados como únicos por separado ni son estables a
       // largo plazo, así que el id se genera combinando ambos normalizados.
       const buildId = (channel) => `${normalizeIdPart(channel.name)}::${normalizeIdPart(channel.epg_id)}`
-      this.listStations = data.countries
+      const featured = FEATURED_STATIONS_ESPANA.map((channel) => ({
+        ...channel,
+        id: buildId(channel),
+      }))
+      const featuredIds = new Set(featured.map((s) => s.id))
+      const stations = data.countries
         .find((country) => country.name === 'Spain')
         .ambits.flatMap((a) =>
           COMUNIDADES_AUTONOMAS.has(a.name)
@@ -163,6 +192,9 @@ export const useStationsStore = defineStore('stations', {
               }))
             : a.channels.map((channel) => ({ ...channel, id: buildId(channel) })),
         )
+      // Si la fuente ya trae alguna destacada (p.ej. el fallback), se quita
+      // para que no salga duplicada y quede siempre al final.
+      this.listStations = [...stations.filter((s) => !featuredIds.has(s.id)), ...featured]
       this.stationsTimestamp = Date.now()
       this._syncFavoritesWith(this.listStations)
     },
@@ -300,7 +332,7 @@ export const useStationsStore = defineStore('stations', {
     {
       // Subir la versión cuando cambie el formato de los datos cacheados,
       // así la caché antigua (sin nuevos campos) se ignora y se recarga limpia.
-      key: 'stations-v7',
+      key: 'stations-v9',
       pick: [
         'listStations',
         'stationsTimestamp',

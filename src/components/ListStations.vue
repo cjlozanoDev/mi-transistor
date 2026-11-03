@@ -38,6 +38,7 @@ const COUNTRY_FLAGS = {
   Colombia: '🇨🇴',
   'Costa Rica': '🇨🇷',
   Ecuador: '🇪🇨',
+  'El Salvador': '🇸🇻',
   Mexico: '🇲🇽',
   Paraguay: '🇵🇾',
   Peru: '🇵🇪',
