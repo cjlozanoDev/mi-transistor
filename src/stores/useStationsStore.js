@@ -26,6 +26,7 @@ const COUNTRIES_LATINOAMERICA = [
   'PR',
   'CR',
   'BR',
+  'SV',
 ]
 // Emisoras añadidas a mano (peticiones de usuarios) que la API no devuelve en
 // su top 50 o marca como caídas. Se muestran las primeras de su país, tanto con
@@ -331,7 +332,7 @@ export const useStationsStore = defineStore('stations', {
     {
       // Subir la versión cuando cambie el formato de los datos cacheados,
       // así la caché antigua (sin nuevos campos) se ignora y se recarga limpia.
-      key: 'stations-v8',
+      key: 'stations-v9',
       pick: [
         'listStations',
         'stationsTimestamp',
