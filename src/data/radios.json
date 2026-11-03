@@ -9637,6 +9637,22 @@
                 }
               ],
               "extra_info": []
+            },
+            {
+              "name": "Adagio Radio",
+              "web": "http://www.adagioradio.com",
+              "logo": "https://static2.mytuner.mobi/media/tvos_radios/572/adagioradio.4b97ab85.png",
+              "epg_id": null,
+              "options": [
+                {
+                  "format": "mp3",
+                  "url": "https://stream.tunerplay.com/radio/8010/adagioradio.mp3",
+                  "geo2": null,
+                  "res": null,
+                  "lang": null
+                }
+              ],
+              "extra_info": []
             }
           ]
         },
