@@ -103,6 +103,11 @@ export default {
     title: 'Nire gogokoak',
     emptyTitle: 'Oraindik ez duzu gogokorik',
     emptyMessage: 'Sartu irrati guztietan, entzun nahi duzuna eta gorde bihotzarekin ❤️',
+    sort: 'Ordenatu nire gogokoak',
+    sortHint: 'Arrastatu irratiak marretatik edo erabili geziak ordenatzeko',
+    sortDone: 'Itzuli nire gogokoetara',
+    moveUp: 'Igo {name}',
+    moveDown: 'Jaitsi {name}',
   },
   recents: {
     title: 'Azkena entzundakoak',

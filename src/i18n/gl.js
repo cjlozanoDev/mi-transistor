@@ -103,6 +103,11 @@ export default {
     title: 'As miñas favoritas',
     emptyTitle: 'Aínda non tes favoritas',
     emptyMessage: 'Entra en todas as emisoras, escoita a que queiras e gárdaa co corazón ❤️',
+    sort: 'Ordenar as miñas favoritas',
+    sortHint: 'Arrastra as emisoras desde as raias ou usa as frechas para ordenalas',
+    sortDone: 'Volver ás miñas favoritas',
+    moveUp: 'Subir {name}',
+    moveDown: 'Baixar {name}',
   },
   recents: {
     title: 'Últimas escoitadas',

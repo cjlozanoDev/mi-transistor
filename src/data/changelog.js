@@ -8,6 +8,31 @@
 // si falta alguno se muestra en español.
 export const CHANGELOG = [
   {
+    version: '6',
+    items: [
+      {
+        icon: '↕️',
+        text: {
+          es: 'Ahora puedes ordenar tus favoritas como quieras: entra en Mis Favoritas, pulsa «Ordenar mis favoritas» y arrastra las emisoras o usa las flechas.',
+          ca: 'Ara pots ordenar les teves preferides com vulguis: entra a Les meves preferides, prem «Ordenar les meves preferides» i arrossega les emissores o fes servir les fletxes.',
+          eu: 'Orain zure gogokoak nahi duzun moduan ordena ditzakezu: sartu Nire gogokoak atalean, sakatu «Ordenatu nire gogokoak» eta arrastatu irratiak edo erabili geziak.',
+          gl: 'Agora podes ordenar as túas favoritas como queiras: entra en As miñas favoritas, preme «Ordenar as miñas favoritas» e arrastra as emisoras ou usa as frechas.',
+          en: 'You can now sort your favourites any way you like: go to My Favourites, tap “Sort my favourites” and drag the stations or use the arrows.',
+        },
+      },
+      {
+        icon: '🏠',
+        text: {
+          es: 'Elige qué pantalla quieres ver al abrir la app, por ejemplo tus favoritas. Está en el menú ☰ de arriba a la derecha, en Ajustes.',
+          ca: "Tria quina pantalla vols veure en obrir l'app, per exemple les teves preferides. És al menú ☰ de dalt a la dreta, a Configuració.",
+          eu: 'Aukeratu zein pantaila ikusi nahi duzun aplikazioa irekitzean, adibidez zure gogokoak. Goian eskuinean dagoen ☰ menuan dago, Ezarpenak atalean.',
+          gl: 'Escolle que pantalla queres ver ao abrir a app, por exemplo as túas favoritas. Está no menú ☰ de arriba á dereita, en Axustes.',
+          en: 'Choose which screen you see when the app opens, such as your favourites. Find it in the ☰ menu at the top right, under Settings.',
+        },
+      },
+    ],
+  },
+  {
     version: '5',
     items: [
       {

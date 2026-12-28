@@ -103,6 +103,11 @@ export default {
     title: 'Les meves preferides',
     emptyTitle: 'Encara no tens preferides',
     emptyMessage: 'Entra a totes les emissores, escolta la que vulguis i desa-la amb el cor ❤️',
+    sort: 'Ordenar les meves preferides',
+    sortHint: 'Arrossega les emissores des de les ratlles o fes servir les fletxes per ordenar-les',
+    sortDone: 'Tornar a les meves preferides',
+    moveUp: 'Apujar {name}',
+    moveDown: 'Abaixar {name}',
   },
   recents: {
     title: 'Últimes escoltades',

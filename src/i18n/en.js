@@ -103,6 +103,11 @@ export default {
     title: 'My Favourites',
     emptyTitle: "You don't have any favourites yet",
     emptyMessage: 'Go to all stations, listen to the one you like and save it with the heart ❤️',
+    sort: 'Sort my favourites',
+    sortHint: 'Drag the stations by the lines or use the arrows to sort them',
+    sortDone: 'Back to my favourites',
+    moveUp: 'Move {name} up',
+    moveDown: 'Move {name} down',
   },
   recents: {
     title: 'Recently played',

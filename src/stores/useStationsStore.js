@@ -299,6 +299,12 @@ export const useStationsStore = defineStore('stations', {
         this.favorites.splice(idx, 1)
       }
     },
+    moveFavorite(from, to) {
+      const last = this.favorites.length - 1
+      if (from < 0 || to < 0 || from > last || to > last) return
+      const [station] = this.favorites.splice(from, 1)
+      this.favorites.splice(to, 0, station)
+    },
     addToRecent(station) {
       const filtered = this.recentStations.filter((s) => s.id !== station.id)
       this.recentStations = [station, ...filtered].slice(0, 10)
