@@ -1,13 +1,23 @@
 <script setup>
+import { ref, computed, watch } from 'vue'
 import { useStationsStore } from 'src/stores/useStationsStore'
 import { useRouter } from 'vue-router'
 import SubHeader from 'src/components/SubHeader.vue'
 import ListStations from 'src/components/ListStations.vue'
+import SortFavorites from 'src/components/SortFavorites.vue'
 import { useI18n } from 'vue-i18n'
 
 const stationsStore = useStationsStore()
 const router = useRouter()
 const { t } = useI18n()
+
+const isSorting = ref(false)
+const canSort = computed(() => stationsStore.favorites.length > 1)
+
+// Desde el reproductor se pueden quitar favoritas mientras se ordena
+watch(canSort, (value) => {
+  if (!value) isSorting.value = false
+})
 </script>
 
 <template>
@@ -31,11 +41,32 @@ const { t } = useI18n()
     </div>
 
     <!-- Con favoritas -->
-    <ListStations v-else :stations="stationsStore.favorites" />
+    <SortFavorites v-else-if="isSorting" @done="isSorting = false" />
+
+    <template v-else>
+      <div v-if="canSort" class="q-px-md q-pt-md">
+        <q-btn
+          outline
+          rounded
+          no-caps
+          color="secondary"
+          icon="swap_vert"
+          class="sort-btn full-width"
+          :label="t('favorites.sort')"
+          @click="isSorting = true"
+        />
+      </div>
+      <ListStations :stations="stationsStore.favorites" />
+    </template>
   </q-page>
 </template>
 
 <style scoped>
+.sort-btn {
+  min-height: 52px;
+  font-size: 18px;
+}
+
 .empty-state {
   display: flex;
   flex-direction: column;

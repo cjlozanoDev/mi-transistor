@@ -12,6 +12,8 @@ export default {
   settings: {
     title: 'Ajustes',
     language: 'Idioma',
+    startScreen: 'Al abrir la app, mostrar',
+    startScreenHome: 'Pantalla principal',
   },
   home: {
     question: '¿Qué quieres escuchar hoy?',
@@ -102,6 +104,11 @@ export default {
     emptyTitle: 'Aún no tienes favoritas',
     emptyMessage:
       'Entra en todas las emisoras, escucha la que quieras y guárdala con el corazón ❤️',
+    sort: 'Ordenar mis favoritas',
+    sortHint: 'Arrastra las emisoras desde las rayas o usa las flechas para ordenarlas',
+    sortDone: 'Volver a mis favoritas',
+    moveUp: 'Subir {name}',
+    moveDown: 'Bajar {name}',
   },
   recents: {
     title: 'Últimas Escuchadas',

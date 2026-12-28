@@ -4,8 +4,10 @@ import {
   createMemoryHistory,
   createWebHistory,
   createWebHashHistory,
+  START_LOCATION,
 } from 'vue-router'
 import routes from './routes'
+import { START_SCREENS, useSettingsStore } from 'src/stores/useSettingsStore'
 
 /*
  * If not building with SSR mode, you can
@@ -31,6 +33,16 @@ export default defineRouter(function (/* { store, ssrContext } */) {
     // quasar.conf.js -> build -> vueRouterMode
     // quasar.conf.js -> build -> publicPath
     history: createHistory(process.env.VUE_ROUTER_BASE),
+  })
+
+  // Al abrir la app se va a la pantalla elegida en Ajustes. Solo en la primera
+  // navegación: después se puede volver a la principal con normalidad.
+  Router.beforeEach((to, from) => {
+    if (from !== START_LOCATION || to.name !== 'home') return
+
+    const { startScreen } = useSettingsStore()
+    if (startScreen === 'home') return
+    if (START_SCREENS.some((screen) => screen.value === startScreen)) return { name: startScreen }
   })
 
   return Router

@@ -3,6 +3,7 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import { useStationsStore } from './stores/useStationsStore'
 import { useInstallPromptStore } from './stores/useInstallPromptStore'
 import InstallPwaDialog from './components/InstallPwaDialog.vue'
+import LaunchDialogs from './components/LaunchDialogs.vue'
 import { StatusBar, Style } from '@capacitor/status-bar'
 import { Capacitor } from '@capacitor/core'
 import { useQuasar } from 'quasar'
@@ -78,6 +79,7 @@ onMounted(async () => {
 
 <template>
   <router-view />
+  <LaunchDialogs />
   <InstallPwaDialog
     v-model="showInstallPrompt"
     @install="installApp"
