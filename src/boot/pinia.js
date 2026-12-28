@@ -46,7 +46,7 @@ function seedChangelogForExistingInstalls() {
   const hasExistingAppData = Object.keys(localStorage).some((key) => key !== KEY)
   if (hasExistingAppData) {
     // '' nunca coincide con una versión real del changelog, así que la
-    // primera comprobación en HomePage la verá como "hay una sin ver".
+    // primera comprobación en LaunchDialogs la verá como "hay una sin ver".
     localStorage.setItem(KEY, JSON.stringify({ lastSeenVersion: '' }))
   }
 }

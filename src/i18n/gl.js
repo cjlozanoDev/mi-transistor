@@ -12,6 +12,8 @@ export default {
   settings: {
     title: 'Axustes',
     language: 'Idioma',
+    startScreen: 'Ao abrir a app, mostrar',
+    startScreenHome: 'Pantalla principal',
   },
   home: {
     question: 'Que queres escoitar hoxe?',

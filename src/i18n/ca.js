@@ -12,6 +12,8 @@ export default {
   settings: {
     title: 'Configuració',
     language: 'Idioma',
+    startScreen: "En obrir l'app, mostrar",
+    startScreenHome: 'Pantalla principal',
   },
   home: {
     question: 'Què vols escoltar avui?',

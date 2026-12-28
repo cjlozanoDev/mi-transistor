@@ -12,6 +12,8 @@ export default {
   settings: {
     title: 'Settings',
     language: 'Language',
+    startScreen: 'When the app opens, show',
+    startScreenHome: 'Main screen',
   },
   home: {
     question: 'What would you like to listen to today?',

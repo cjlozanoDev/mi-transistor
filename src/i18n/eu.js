@@ -12,6 +12,8 @@ export default {
   settings: {
     title: 'Ezarpenak',
     language: 'Hizkuntza',
+    startScreen: 'Aplikazioa irekitzean, erakutsi',
+    startScreenHome: 'Pantaila nagusia',
   },
   home: {
     question: 'Zer entzun nahi duzu gaur?',
